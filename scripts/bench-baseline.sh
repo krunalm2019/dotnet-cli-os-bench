@@ -21,14 +21,16 @@ cleanup() {
 }
 trap cleanup EXIT
 
+# Uses the uptime clock because date +%3N can drop leading zeros on Ubuntu 26.04,
+# which gives wrong (even negative) times
 now_ms() {
-  local t
-  t=$(date +%s%3N)
-  # macOS date has no %N, so fall back to python there
-  if [[ "$t" =~ ^[0-9]+$ ]]; then
-    echo "$t"
+  if [[ -r /proc/uptime ]]; then
+    local up _
+    read -r up _ < /proc/uptime
+    echo $(( 10#${up/./} * 10 ))
   else
-    python3 -c 'import time; print(int(time.time()*1000))'
+    # macOS
+    python3 -c 'import time; print(int(time.monotonic()*1000))'
   fi
 }
 
