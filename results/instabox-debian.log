@@ -1,0 +1,165 @@
+InstaBox Debian 13 VM, 3 runs, scripts at commit eb05d9c
+Memory: 8155548 kB
+Trimmed: build output and folder paths removed, timings unchanged
+
+##### InstaBox run 1
+
+=== ENVIRONMENT (BASELINE / LINUX) ===
+OS: Linux 6.18.60-instabox x86_64
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+CPUs: 4
+Dotnet SDK: 10.0.405
+--- Warm-up run (not timed) ---
+Passed!  - Failed:     0, Passed:     3, Skipped:     0, Total:     3, Duration: 58 ms - LogAudit.Tests.dll (net10.0)
+--- Running BASELINE COLD pipeline (uncached NuGet + implicit rebuilds) ---
+Passed!  - Failed:     0, Passed:     3, Skipped:     0, Total:     3, Duration: 56 ms - LogAudit.Tests.dll (net10.0)
+--- Smoke test built CLI ---
+Requests: 500 | 5xx Errors: 21 (4.2%) | Slow (>=250ms): 161 | Avg: 214.78ms | P95: 558ms
+--- Running BASELINE WARM rebuild (1-line edit in LogAudit.Core) ---
+Passed!  - Failed:     0, Passed:     3, Skipped:     0, Total:     3, Duration: 62 ms - LogAudit.Tests.dll (net10.0)
+
+=== SUMMARY: BASELINE (LINUX) ===
+baseline_cold_restore_s=1.84
+baseline_cold_build_s=3.09
+baseline_cold_test_s=3.21
+baseline_cold_publish_s=1.30
+baseline_cold_total_s=9.46
+baseline_warm_total_s=5.46
+
+=== ENVIRONMENT (OPTIMIZED / LINUX) ===
+OS: Linux 6.18.60-instabox x86_64
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+CPUs: 4
+Dotnet SDK: 10.0.405
+Packages already in shared cache: yes
+--- Warm-up run (not timed) ---
+Passed!  - Failed:     0, Passed:     3, Skipped:     0, Total:     3, Duration: 65 ms - LogAudit.Tests.dll (net10.0)
+--- Running OPTIMIZED COLD pipeline (empty package cache) ---
+Passed!  - Failed:     0, Passed:     3, Skipped:     0, Total:     3, Duration: 65 ms - LogAudit.Tests.dll (net10.0)
+--- Running OPTIMIZED CACHED pipeline (packages already on disk) ---
+Passed!  - Failed:     0, Passed:     3, Skipped:     0, Total:     3, Duration: 58 ms - LogAudit.Tests.dll (net10.0)
+--- Smoke test built CLI ---
+Requests: 500 | 5xx Errors: 21 (4.2%) | Slow (>=250ms): 161 | Avg: 214.78ms | P95: 558ms
+--- Running OPTIMIZED WARM rebuild (1-line edit in LogAudit.Core) ---
+Passed!  - Failed:     0, Passed:     3, Skipped:     0, Total:     3, Duration: 57 ms - LogAudit.Tests.dll (net10.0)
+
+=== SUMMARY: OPTIMIZED (LINUX) ===
+optimized_cold_restore_s=2.02
+optimized_cold_build_s=2.57
+optimized_cold_test_s=1.84
+optimized_cold_publish_s=0.64
+optimized_cold_total_s=7.07
+optimized_cached_restore_s=1.29
+optimized_cached_build_s=2.55
+optimized_cached_test_s=1.98
+optimized_cached_publish_s=0.63
+optimized_cached_total_s=6.45
+optimized_warm_total_s=3.49
+
+##### InstaBox run 2
+
+=== ENVIRONMENT (BASELINE / LINUX) ===
+OS: Linux 6.18.60-instabox x86_64
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+CPUs: 4
+Dotnet SDK: 10.0.405
+--- Warm-up run (not timed) ---
+Passed!  - Failed:     0, Passed:     3, Skipped:     0, Total:     3, Duration: 57 ms - LogAudit.Tests.dll (net10.0)
+--- Running BASELINE COLD pipeline (uncached NuGet + implicit rebuilds) ---
+Passed!  - Failed:     0, Passed:     3, Skipped:     0, Total:     3, Duration: 58 ms - LogAudit.Tests.dll (net10.0)
+--- Smoke test built CLI ---
+Requests: 500 | 5xx Errors: 21 (4.2%) | Slow (>=250ms): 161 | Avg: 214.78ms | P95: 558ms
+--- Running BASELINE WARM rebuild (1-line edit in LogAudit.Core) ---
+Passed!  - Failed:     0, Passed:     3, Skipped:     0, Total:     3, Duration: 62 ms - LogAudit.Tests.dll (net10.0)
+
+=== SUMMARY: BASELINE (LINUX) ===
+baseline_cold_restore_s=1.94
+baseline_cold_build_s=3.44
+baseline_cold_test_s=3.04
+baseline_cold_publish_s=1.25
+baseline_cold_total_s=9.69
+baseline_warm_total_s=5.46
+
+=== ENVIRONMENT (OPTIMIZED / LINUX) ===
+OS: Linux 6.18.60-instabox x86_64
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+CPUs: 4
+Dotnet SDK: 10.0.405
+Packages already in shared cache: yes
+--- Warm-up run (not timed) ---
+Passed!  - Failed:     0, Passed:     3, Skipped:     0, Total:     3, Duration: 66 ms - LogAudit.Tests.dll (net10.0)
+--- Running OPTIMIZED COLD pipeline (empty package cache) ---
+Passed!  - Failed:     0, Passed:     3, Skipped:     0, Total:     3, Duration: 55 ms - LogAudit.Tests.dll (net10.0)
+--- Running OPTIMIZED CACHED pipeline (packages already on disk) ---
+Passed!  - Failed:     0, Passed:     3, Skipped:     0, Total:     3, Duration: 58 ms - LogAudit.Tests.dll (net10.0)
+--- Smoke test built CLI ---
+Requests: 500 | 5xx Errors: 21 (4.2%) | Slow (>=250ms): 161 | Avg: 214.78ms | P95: 558ms
+--- Running OPTIMIZED WARM rebuild (1-line edit in LogAudit.Core) ---
+Passed!  - Failed:     0, Passed:     3, Skipped:     0, Total:     3, Duration: 51 ms - LogAudit.Tests.dll (net10.0)
+
+=== SUMMARY: OPTIMIZED (LINUX) ===
+optimized_cold_restore_s=1.87
+optimized_cold_build_s=2.50
+optimized_cold_test_s=1.84
+optimized_cold_publish_s=0.65
+optimized_cold_total_s=6.86
+optimized_cached_restore_s=1.20
+optimized_cached_build_s=2.53
+optimized_cached_test_s=1.72
+optimized_cached_publish_s=0.64
+optimized_cached_total_s=6.09
+optimized_warm_total_s=3.22
+
+##### InstaBox run 3
+
+=== ENVIRONMENT (BASELINE / LINUX) ===
+OS: Linux 6.18.60-instabox x86_64
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+CPUs: 4
+Dotnet SDK: 10.0.405
+--- Warm-up run (not timed) ---
+Passed!  - Failed:     0, Passed:     3, Skipped:     0, Total:     3, Duration: 62 ms - LogAudit.Tests.dll (net10.0)
+--- Running BASELINE COLD pipeline (uncached NuGet + implicit rebuilds) ---
+Passed!  - Failed:     0, Passed:     3, Skipped:     0, Total:     3, Duration: 57 ms - LogAudit.Tests.dll (net10.0)
+--- Smoke test built CLI ---
+Requests: 500 | 5xx Errors: 21 (4.2%) | Slow (>=250ms): 161 | Avg: 214.78ms | P95: 558ms
+--- Running BASELINE WARM rebuild (1-line edit in LogAudit.Core) ---
+Passed!  - Failed:     0, Passed:     3, Skipped:     0, Total:     3, Duration: 52 ms - LogAudit.Tests.dll (net10.0)
+
+=== SUMMARY: BASELINE (LINUX) ===
+baseline_cold_restore_s=1.74
+baseline_cold_build_s=3.11
+baseline_cold_test_s=2.89
+baseline_cold_publish_s=1.23
+baseline_cold_total_s=8.98
+baseline_warm_total_s=5.19
+
+=== ENVIRONMENT (OPTIMIZED / LINUX) ===
+OS: Linux 6.18.60-instabox x86_64
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+CPUs: 4
+Dotnet SDK: 10.0.405
+Packages already in shared cache: yes
+--- Warm-up run (not timed) ---
+Passed!  - Failed:     0, Passed:     3, Skipped:     0, Total:     3, Duration: 53 ms - LogAudit.Tests.dll (net10.0)
+--- Running OPTIMIZED COLD pipeline (empty package cache) ---
+Passed!  - Failed:     0, Passed:     3, Skipped:     0, Total:     3, Duration: 55 ms - LogAudit.Tests.dll (net10.0)
+--- Running OPTIMIZED CACHED pipeline (packages already on disk) ---
+Passed!  - Failed:     0, Passed:     3, Skipped:     0, Total:     3, Duration: 65 ms - LogAudit.Tests.dll (net10.0)
+--- Smoke test built CLI ---
+Requests: 500 | 5xx Errors: 21 (4.2%) | Slow (>=250ms): 161 | Avg: 214.78ms | P95: 558ms
+--- Running OPTIMIZED WARM rebuild (1-line edit in LogAudit.Core) ---
+Passed!  - Failed:     0, Passed:     3, Skipped:     0, Total:     3, Duration: 53 ms - LogAudit.Tests.dll (net10.0)
+
+=== SUMMARY: OPTIMIZED (LINUX) ===
+optimized_cold_restore_s=1.86
+optimized_cold_build_s=2.55
+optimized_cold_test_s=2.07
+optimized_cold_publish_s=0.63
+optimized_cold_total_s=7.11
+optimized_cached_restore_s=1.18
+optimized_cached_build_s=2.44
+optimized_cached_test_s=1.86
+optimized_cached_publish_s=0.64
+optimized_cached_total_s=6.12
+optimized_warm_total_s=3.31
