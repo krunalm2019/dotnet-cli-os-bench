@@ -1,0 +1,15 @@
+<Project>
+  <!-- Build tuning. On by default; the baseline scripts pass BenchOptimized=false to turn it off. -->
+  <PropertyGroup Condition="'$(BenchOptimized)' != 'false'">
+    <UseArtifactsOutput>true</UseArtifactsOutput>
+    <ArtifactsPath>$(MSBuildThisFileDirectory).artifacts</ArtifactsPath>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <RunAnalyzersDuringBuild>false</RunAnalyzersDuringBuild>
+    <EnableNETAnalyzers>false</EnableNETAnalyzers>
+  </PropertyGroup>
+
+  <!-- NuGet uses packages.lock.json whenever it exists, so point the baseline at a path that doesn't. -->
+  <PropertyGroup Condition="'$(BenchOptimized)' == 'false'">
+    <NuGetLockFilePath>$(MSBuildProjectDirectory)/obj/baseline-unused.lock.json</NuGetLockFilePath>
+  </PropertyGroup>
+</Project>

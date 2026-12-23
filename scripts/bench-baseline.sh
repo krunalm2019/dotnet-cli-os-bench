@@ -55,6 +55,17 @@ export NUGET_PACKAGES="$COLD_NUGET_DIR"
 export NUGET_HTTP_CACHE_PATH="$REPO_ROOT/.bench-tmp/http-cold"
 dotnet build-server shutdown
 
+# One throwaway run, so the first timed run isn't penalised for a freshly started machine
+echo "--- Warm-up run (not timed) ---"
+dotnet restore LogAudit.sln -p:BenchOptimized=false
+dotnet build LogAudit.sln -c Release -p:BenchOptimized=false
+dotnet test LogAudit.sln -c Release -p:BenchOptimized=false
+dotnet publish src/LogAudit.Cli/LogAudit.Cli.csproj -c Release -o "$PUBLISH_DIR" -p:BenchOptimized=false
+rm -rf "$REPO_ROOT/.bench-tmp" "$PUBLISH_DIR"
+find "$REPO_ROOT/src" "$REPO_ROOT/tests" -type d \( -name bin -o -name obj \) -exec rm -rf {} + 2>/dev/null || true
+mkdir -p "$COLD_NUGET_DIR"
+dotnet build-server shutdown
+
 echo "--- Running BASELINE COLD pipeline (uncached NuGet + implicit rebuilds) ---"
 t_total_start=$(now_ms)
 

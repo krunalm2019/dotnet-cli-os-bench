@@ -33,3 +33,35 @@ jobs:
         if: runner.os == 'Windows'
         shell: pwsh
         run: pwsh -File scripts/bench.ps1 -Mode baseline
+
+  optimized:
+    name: Optimized (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ ubuntu-26.04, windows-2025 ]
+
+    env:
+      NUGET_PACKAGES: ${{ github.workspace }}/.nuget/packages
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup .NET 10 (with NuGet cache)
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+          cache: true
+          cache-dependency-path: '**/packages.lock.json'
+
+      - name: Run optimized benchmark (Linux)
+        if: runner.os == 'Linux'
+        shell: bash
+        run: bash scripts/bench-optimized.sh
+
+      - name: Run optimized benchmark (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: pwsh -File scripts/bench.ps1 -Mode optimized
