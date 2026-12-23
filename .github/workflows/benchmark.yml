@@ -1,0 +1,35 @@
+name: Cross OS .NET CLI Build Benchmark
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  baseline:
+    name: Baseline (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ ubuntu-26.04, windows-2025 ]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup .NET 10 (no cache)
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+          cache: false
+
+      - name: Run baseline benchmark (Linux)
+        if: runner.os == 'Linux'
+        shell: bash
+        run: bash scripts/bench-baseline.sh
+
+      - name: Run baseline benchmark (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: pwsh -File scripts/bench.ps1 -Mode baseline
