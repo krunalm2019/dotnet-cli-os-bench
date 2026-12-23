@@ -63,3 +63,17 @@ Links:
 - Needs the .NET 10 SDK
 - Linux/macOS: `bash scripts/bench-baseline.sh`, then `bash scripts/bench-optimized.sh`
 - Windows: `pwsh -File scripts/bench.ps1 -Mode baseline`, then the same with `-Mode optimized`
+
+Full steps on a fresh Linux machine or InstaBox:
+```bash
+# install .NET 10
+curl -fsSL https://dot.net/v1/dotnet-install.sh -o dotnet-install.sh
+bash dotnet-install.sh --version 10.0.405
+export DOTNET_ROOT="$HOME/.dotnet" PATH="$HOME/.dotnet:$PATH"
+
+# get the repo and run both
+git clone https://github.com/krunalm2019/dotnet-cli-os-bench.git
+cd dotnet-cli-os-bench
+bash scripts/bench-baseline.sh
+bash scripts/bench-optimized.sh
+```
